@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-              - name: Zip ac
+              Unzip 
         run: |
           ls -la
           Z=$(find . -name "*.zip" | head -n 1)
