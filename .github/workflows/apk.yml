@@ -15,6 +15,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          https://maven-central.storage-download.googleapis.com/maven2/
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
