@@ -5,7 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o miniav-tablet.zip -d proje
+              - name: Zip ac
+        run: |
+          ls -la
+          Z=$(find . -name "*.zip" | head -n 1)
+          if [ -z "$Z" ]; then echo "Depoda zip yok"; exit 1; fi
+          unzip -o "$Z" -d proje
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
