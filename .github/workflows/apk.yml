@@ -7,18 +7,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: Zip ac
         run: |
-          ls -la
           Z=$(find . -name "*.zip" | head -n 1)
-          if [ -z "$Z" ]; then echo "Depoda zip yok"; exit 1; fi
           unzip -o "$Z" -d proje
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
-          https://maven-central.storage-download.googleapis.com/maven2/
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
+      - name: Yedek sunucu
+        run: |
+          sed -i 's#mavenCentral()#maven("https://maven-central.storage-download.googleapis.com/maven2/")#g' proje/settings.gradle.kts
       - run: gradle -p proje assembleDebug
       - uses: actions/upload-artifact@v4
         with:
