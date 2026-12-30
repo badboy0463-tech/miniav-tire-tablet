@@ -5,6 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: unzip -o miniav-tablet.zip -d proje
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -12,8 +13,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: current
-      - run: gradle assembleDebug
+      - run: gradle -p proje assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: MiniAV-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: proje/app/build/outputs/apk/debug/*.apk
